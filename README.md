@@ -315,6 +315,7 @@ Reference pages:
 - [Component guide](docs/components.md)
 - [Architecture](docs/architecture.md)
 - [Troubleshooting](docs/troubleshooting.md)
+- [Honcho self-hosting](https://github.com/plastic-labs/honcho#self-hosting) — upstream Docker/local setup before wiring it into Hermes.
 
 ## Repository map
 
@@ -338,7 +339,7 @@ Reference pages:
 ## Upstream projects
 
 - [Hermes Agent](https://github.com/NousResearch/hermes-agent)
-- [Honcho](https://github.com/plastic-labs/honcho)
+- [Honcho](https://github.com/plastic-labs/honcho), including its [self-hosting guide](https://github.com/plastic-labs/honcho#self-hosting)
 - [GBrain](https://github.com/garrytan/gbrain)
 
 

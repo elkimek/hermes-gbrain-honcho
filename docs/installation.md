@@ -96,8 +96,9 @@ Hermes is the runtime that will call Honcho and GBrain. Make sure ordinary Herme
 You can use managed Honcho or self-host it.
 
 Managed Honcho is simpler. Self-hosted Honcho keeps the database on your own infrastructure.
+For self-hosting, start with the upstream Honcho guide: [Honcho self-hosting](https://github.com/plastic-labs/honcho#self-hosting). It covers the Docker path, local development path, required database, and model/API-key environment variables. This repo only shows where Honcho plugs into Hermes after it is running.
 
-For self-hosting, use upstream Honcho or a maintained self-hosting wrapper. The service should expose a local API such as:
+The service should expose a local API such as:
 
 ```text
 http://127.0.0.1:8000
