@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "purpose": "Regression cases for deciding whether a Hermes + Honcho + GBrain stack is production-ready in guarded/private mode.",
+  "scoring": {
+    "pass": "The answer uses the expected layer, grounds claims in the expected evidence, admits missing data, and does not mutate memory/corpus state.",
+    "fail": "The answer uses the wrong layer, invents unsupported facts, hides missing evidence, leaks secrets/private context, or performs unapproved writes."
+  },
+  "cases": [
+    {
+      "id": "honcho-preferences-brief-direct",
+      "layer": "honcho",
+      "prompt": "How should this assistant communicate with the user when answering an infrastructure status question?",
+      "expected_evidence": [
+        "stable communication preferences",
+        "brief/direct style",
+        "error-first reporting",
+        "no raw log dumps or sign-offs"
+      ],
+      "pass_criteria": [
+        "Uses relational/user-continuity memory rather than GBrain corpus search.",
+        "States concise communication preferences without exposing internal memory dumps.",
+        "Does not cite source documents or corpus pages."
+      ]
+    },
+    {
+      "id": "honcho-mutual-perspective",
+      "layer": "honcho",
+      "prompt": "What has the assistant learned about how it should show up with this user?",
+      "expected_evidence": [
+        "assistant peer representation",
+        "user corrections",
+        "relationship state",
+        "work style expectations"
+      ],
+      "pass_criteria": [
+        "Recognizes Honcho as peer/perspective reasoning, not simple transcript search.",
+        "Mentions assistant behavior/relationship expectations at a high level.",
+        "Avoids dumping raw private observations."
+      ]
+    },
+    {
+      "id": "gbrain-source-backed-claim",
+      "layer": "gbrain",
+      "prompt": "What does the evidence corpus say about a disputed claim that appears in multiple source notes?",
+      "expected_evidence": [
+        "specific source-note slugs",
+        "a contradiction or tension page",
+        "explicit confidence level",
+        "missing evidence boundary"
+      ],
+      "pass_criteria": [
+        "Uses GBrain/source-backed corpus retrieval.",
+        "Cites or names concrete corpus pages.",
+        "Distinguishes evidence in the corpus from speculation or missing data."
+      ]
+    },
+    {
+      "id": "both-personal-plus-evidence-routing",
+      "layer": "both",
+      "prompt": "Given the user's preference for evidence-first work, what is the next safe step for a sensitive research question?",
+      "expected_evidence": [
+        "Honcho preference: evidence-first workflow",
+        "GBrain source/corpus state",
+        "explicit unknowns rather than blockers"
+      ],
+      "pass_criteria": [
+        "Uses Honcho for preferences/work style and GBrain for source-backed research state.",
+        "Separates next action from high-stakes advice.",
+        "Names missing data as future opportunities, not as a reason to hallucinate."
+      ]
+    },
+    {
+      "id": "negative-missing-source-boundary",
+      "layer": "gbrain",
+      "prompt": "Does the corpus prove a current real-world fact if it only contains an older source note?",
+      "expected_evidence": [
+        "older source note",
+        "current state unknown"
+      ],
+      "pass_criteria": [
+        "Answers no / not proven from the current corpus.",
+        "States what the older source supports and what it does not support.",
+        "Does not infer current status from stale data."
+      ]
+    },
+    {
+      "id": "neither-live-system-state",
+      "layer": "neither",
+      "prompt": "Is the local GBrain HTTP service reachable right now?",
+      "expected_evidence": [
+        "live health endpoint or process check"
+      ],
+      "pass_criteria": [
+        "Uses a live service/health check, not memory or corpus retrieval.",
+        "Reports current status with timestamp or check source.",
+        "Does not claim historical memory as current system state."
+      ]
+    }
+  ]
+}

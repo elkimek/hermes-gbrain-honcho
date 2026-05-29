@@ -1,0 +1,7 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "workspace": "hermes",
+  "peerName": "user",
+  "aiPeer": "assistant",
+  "pinUserPeer": true
+}

@@ -1,0 +1,12 @@
+# Merge this into ~/.hermes/config.yaml and restart/reload Hermes.
+# Keep tokens in ~/.hermes/.env or another secret store, not in committed YAML.
+# Create/obtain the token from your GBrain HTTP MCP server/admin/auth flow.
+
+mcp_servers:
+  gbrain:
+    url: "http://127.0.0.1:3131/mcp"
+    transport: http
+    headers:
+      Authorization: "Bearer ${GBRAIN_MCP_TOKEN}"
+    toolsets:
+      - gbrain

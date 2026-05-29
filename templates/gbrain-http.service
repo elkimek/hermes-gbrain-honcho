@@ -1,0 +1,14 @@
+[Unit]
+Description=GBrain HTTP MCP service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+EnvironmentFile=-%h/.gbrain/gbrain.env
+ExecStart=%h/.bun/bin/gbrain serve --http --bind 127.0.0.1 --port 3131
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
